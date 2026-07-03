@@ -1,0 +1,43 @@
+[0:00 — HOOK]
+When we generate code using AI assistants, we often get back untested programs that might fail immediately, leak api keys, or bypass safety rules.
+My project solves this by creating a self-verifying, secure, collaborative software engineering team of AI agents that automatically write, test, and filter code under human supervision.
+
+[0:20 — WHAT IT IS]
+(pause)
+This is dev-team-agent, built on the Google Agent Development Kit 2.0 framework for the Freestyle track. It coordinates multiple specialized sub-agents to deliver reliable Python code.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the project cover, dev-team-agent is designed as a secure collaborative multi-agent platform utilizing Model Context Protocol tools and real-time security checkpoints.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+(pause)
+Let me walk you through the system architecture.
+First, the user input enters the system and goes through a Security Checkpoint function node which cleans up PII and filters out prompt injection attacks.
+If the check fails, it routes to a Security Failed node. If it passes, the scrubbed prompt goes to the Project Manager orchestrator agent, pm_agent.
+The PM agent uses AgentTools to delegate tasks to two specialized sub-agents: coder_agent, which writes the Python implementation, and tester_agent, which writes the unit tests.
+Both sub-agents are connected to a stdio MCP Server to write files to the workspace and run the test suite.
+Finally, the results are routed to the human_review node, which pauses execution to let a human inspect the plan, code, and test outputs before marking it as complete.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+(pause)
+Now, let's look at the running interface. 
+I will submit a request to write a palindrome checker function that cleans up non-alphanumeric characters.
+As the workflow runs, the PM agent creates a breakdown, calls the coder agent to generate the solution, and then calls the tester agent to write unit tests and execute them.
+In the playground UI, we see the execution pauses at a Human Review card.
+Here, we can review the code in solution.py, the tests in test_solution.py, and verify that the tests passed with code zero.
+If we type "approve", the workflow successfully routes to the final output node and saves the work.
+We can also test PII redaction by entering an email in the prompt, or test the security checkpoint by asking the agent to write a malicious exploit script.
+We see that the security checkpoint catches the exploit term and routes directly to the failure screen.
+
+[3:00 — SECURITY & MCP]
+(pause)
+For safety, our security node performs regex PII scrubbing, injection keyword screening, content filtering, and outputs structured JSON logs to stderr for audit trails.
+Our stdio MCP server manages local files and runs the python interpreter safely inside the workspace.
+
+[3:30 — IMPACT / CLOSE]
+This collaborative agent approach drastically reduces development cycles while guaranteeing code correctness and security before any code is committed.
+It showcases how Google ADK and MCP can build reliable agent systems for real-world software engineering.
+Thank you!
